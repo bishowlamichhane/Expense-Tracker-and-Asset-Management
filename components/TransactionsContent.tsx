@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge"
 import { Upload, TrendingUp, TrendingDown, Calendar, DollarSign, FileText, CreditCard } from "lucide-react"
 
-const TransactionsContent = ({ transactions }) => {
+const TransactionsContent = ({ transactions }: { transactions: any[] }) => {
   const [selected, setSelected] = useState("income")
   const [incomeType, setIncomeType] = useState("regular")
   const [expenseType, setExpenseType] = useState("fixed")
@@ -106,66 +106,68 @@ const TransactionsContent = ({ transactions }) => {
   }
 
   return (
-    <div className="min-h-screen bg-background p-6">
-      <div className="max-w-7xl mx-auto space-y-8">
-        {/* Header */}
+    <div className="min-h-screen bg-background p-4 md:p-6">
+      <div className="max-w-7xl mx-auto space-y-6 md:space-y-8">
+        {/* Header - responsive */}
         <div className="text-center space-y-2">
-          <h1 className="text-3xl font-bold text-foreground">Transaction Management</h1>
-          <p className="text-muted-foreground text-base">Track your income and expenses with precision</p>
+          <h1 className="text-2xl md:text-3xl font-bold text-foreground">Transaction Management</h1>
+          <p className="text-muted-foreground text-sm md:text-base">Track your income and expenses with precision</p>
         </div>
 
-        {/* Main Form Card */}
+        {/* Main Form Card - responsive */}
         <Card className="shadow-lg border border-muted/20">
-          <CardHeader className="pb-6">
-            <CardTitle className="flex items-center gap-3 text-xl">
+          <CardHeader className="pb-4 md:pb-6">
+            <CardTitle className="flex items-center gap-2 md:gap-3 text-lg md:text-xl">
               <div className="p-2 bg-muted rounded-lg">
                 {selected === "income" ? (
-                  <TrendingUp className="h-5 w-5 text-foreground" />
+                  <TrendingUp className="h-4 w-4 md:h-5 md:w-5 text-foreground" />
                 ) : (
-                  <TrendingDown className="h-5 w-5 text-foreground" />
+                  <TrendingDown className="h-4 w-4 md:h-5 md:w-5 text-foreground" />
                 )}
               </div>
-              Add New {selected === "income" ? "Income" : "Expense"}
+              <span className="text-sm md:text-base">Add New {selected === "income" ? "Income" : "Expense"}</span>
             </CardTitle>
           </CardHeader>
 
-          <CardContent className="space-y-8">
-            {/* Entry Type Toggle */}
+          <CardContent className="space-y-6 md:space-y-8">
+            {/* Entry Type Toggle - responsive */}
             <div className="flex justify-center">
-              <div className="bg-muted p-1 rounded-xl">
+              <div className="bg-muted p-1 rounded-xl w-full max-w-sm">
                 <div className="flex gap-1">
                   <Button
                     variant={selected === "income" ? "default" : "ghost"}
                     onClick={() => setSelected("income")}
-                    className={`px-6 py-2 text-sm rounded-lg transition-all ${
+                    className={`flex-1 px-3 md:px-6 py-2 text-xs md:text-sm rounded-lg transition-all ${
                       selected === "income"
                         ? "bg-gradient-to-r from-black via-gray-800 to-yellow-600 text-white shadow-md border-2 border-transparent hover:from-gray-900 hover:via-gray-700 hover:to-yellow-500"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
-                    <TrendingUp className="h-4 w-4 mr-2" />
-                    Income
+                    <TrendingUp className="h-3 w-3 md:h-4 md:w-4 mr-1 md:mr-2" />
+                    <span className="hidden sm:inline">Income</span>
+                    <span className="sm:hidden">+</span>
                   </Button>
                   <Button
                     variant={selected === "expense" ? "default" : "ghost"}
                     onClick={() => setSelected("expense")}
-                    className={`px-6 py-2 text-sm rounded-lg transition-all ${
+                    className={`flex-1 px-3 md:px-6 py-2 text-xs md:text-sm rounded-lg transition-all ${
                       selected === "expense"
                         ? "bg-gradient-to-r from-black via-gray-800 to-yellow-600 text-white shadow-md border-2 border-transparent hover:from-gray-900 hover:via-gray-700 hover:to-yellow-500"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
-                    <TrendingDown className="h-4 w-4 mr-2" />
-                    Expense
+                    <TrendingDown className="h-3 w-3 md:h-4 md:w-4 mr-1 md:mr-2" />
+                    <span className="hidden sm:inline">Expense</span>
+                    <span className="sm:hidden">-</span>
                   </Button>
                 </div>
               </div>
             </div>
 
-            {/* Income Form */}
+            {/* Income Form - responsive */}
             {selected === "income" ? (
-              <form onSubmit={handleIncomeSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
+              <form onSubmit={handleIncomeSubmit} className="space-y-4 md:space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                   <div className="space-y-3">
                     <Label className="text-sm font-semibold text-foreground">Income Type</Label>
                     <Select value={incomeType} onValueChange={setIncomeType}>
@@ -184,7 +186,7 @@ const TransactionsContent = ({ transactions }) => {
                     <RadioGroup
                       value={incomeType === "regular" ? incomeCategory : variableCategory}
                       onValueChange={incomeType === "regular" ? setIncomeCategory : setVariableCategory}
-                      className="grid grid-cols-2 gap-3"
+                      className="grid grid-cols-1 sm:grid-cols-2 gap-3"
                     >
                       {incomeType === "regular" ? (
                         <>
@@ -233,7 +235,7 @@ const TransactionsContent = ({ transactions }) => {
                   </div>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                   <div className="space-y-3">
                     <Label className="text-sm font-semibold text-foreground flex items-center gap-2">
                       <Calendar className="h-4 w-4" />
@@ -275,7 +277,7 @@ const TransactionsContent = ({ transactions }) => {
                     <CreditCard className="h-4 w-4" />
                     Payment Method
                   </Label>
-                  <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod} className="flex gap-4">
+                  <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod} className="flex flex-col sm:flex-row gap-2 sm:gap-4">
                     <div className="flex items-center space-x-2 p-2.5 border rounded-lg hover:bg-muted transition-colors">
                       <RadioGroupItem value="cash" id="cash-income" />
                       <Label htmlFor="cash-income" className="cursor-pointer text-sm">
@@ -332,7 +334,7 @@ const TransactionsContent = ({ transactions }) => {
               </form>
             ) : (
               <form onSubmit={handleExpenseSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                   <div className="space-y-3">
                     <Label className="text-sm font-semibold text-foreground">Expense Type</Label>
                     <Select value={expenseType}  onValueChange={setExpenseType}>
@@ -351,7 +353,7 @@ const TransactionsContent = ({ transactions }) => {
                     <RadioGroup
                       value={expenseType === "fixed" ? expenseCategory : expenseVariable}
                       onValueChange={expenseType === "fixed" ? setExpenseCategory : setExpenseVariable}
-                      className="grid grid-cols-2 gap-3"
+                      className="grid grid-cols-1 sm:grid-cols-2 gap-3"
                     >
                       {expenseType === "fixed" ? (
                         <>
@@ -430,7 +432,7 @@ const TransactionsContent = ({ transactions }) => {
                   </div>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                   <div className="space-y-3">
                     <Label className="text-sm font-semibold text-foreground flex items-center gap-2">
                       <Calendar className="h-4 w-4" />
@@ -472,7 +474,7 @@ const TransactionsContent = ({ transactions }) => {
                     <CreditCard className="h-4 w-4" />
                     Payment Method
                   </Label>
-                  <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod} className="flex gap-4">
+                  <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod} className="flex flex-col sm:flex-row gap-2 sm:gap-4">
                     <div className="flex items-center space-x-2 p-2.5 border rounded-lg hover:bg-muted transition-colors">
                       <RadioGroupItem value="cash" id="cash-expense" />
                       <Label htmlFor="cash-expense" className="cursor-pointer text-sm">
@@ -529,29 +531,29 @@ const TransactionsContent = ({ transactions }) => {
           </CardContent>
         </Card>
 
-        {/* Transaction History Card */}
+        {/* Transaction History Card - responsive */}
         <Card className="shadow-lg border-2 border-transparent bg-gradient-to-r from-black via-gray-800 to-yellow-600 p-[1px]">
           <div className="bg-background rounded-lg">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-3 text-xl">
+            <CardHeader className="pb-4">
+              <CardTitle className="flex items-center gap-2 md:gap-3 text-lg md:text-xl">
                 <div className="p-2 bg-muted rounded-lg">
-                  <FileText className="h-5 w-5 text-foreground" />
+                  <FileText className="h-4 w-4 md:h-5 md:w-5 text-foreground" />
                 </div>
-                Recent Transactions
+                <span className="text-sm md:text-base">Recent Transactions</span>
               </CardTitle>
             </CardHeader>
 
             <CardContent>
-              <div className="space-y-4">
+              <div className="space-y-3 md:space-y-4">
                 {transactions
-                  .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+                  .sort((a: any, b: any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
                   .slice(0, 5)
-                  .map((transaction, index) => (
+                  .map((transaction: any, index: number) => (
                     <div
                       key={index}
-                      className="flex items-center justify-between p-4 bg-muted/30 rounded-xl border hover:shadow-md transition-all duration-200 hover:bg-muted/50"
+                      className="flex flex-col sm:flex-row sm:items-center justify-between p-3 md:p-4 bg-muted/30 rounded-xl border hover:shadow-md transition-all duration-200 hover:bg-muted/50 gap-2 sm:gap-0"
                     >
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-3 md:gap-4">
                         <div className="p-2 bg-muted rounded-lg">
                           {transaction.type === "income" ? (
                             <TrendingUp className="h-4 w-4 text-green-600" />
@@ -559,24 +561,24 @@ const TransactionsContent = ({ transactions }) => {
                             <TrendingDown className="h-4 w-4 text-red-600" />
                           )}
                         </div>
-                        <div>
-                          <div className="flex items-center gap-2">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
                             <Badge
                               variant={transaction.type === "income" ? "default" : "secondary"}
-                              className="text-xs"
+                              className="text-xs w-fit"
                             >
                               {transaction.type === "income" ? "Income" : "Expense"}
                             </Badge>
-                            <span className="font-semibold text-foreground text-sm">{transaction.category}</span>
+                            <span className="font-semibold text-foreground text-sm truncate">{transaction.category}</span>
                           </div>
-                          <p className="text-sm text-muted-foreground mt-1">{transaction.description}</p>
+                          <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{transaction.description}</p>
                           <p className="text-xs text-muted-foreground mt-1">
                             {new Date(transaction?.date).toLocaleDateString()}
                           </p>
                         </div>
                       </div>
                       <div
-                        className={`text-base font-bold ${
+                        className={`text-base font-bold text-right sm:text-left ${
                           transaction.type === "income" ? "text-green-600" : "text-red-600"
                         }`}
                       >

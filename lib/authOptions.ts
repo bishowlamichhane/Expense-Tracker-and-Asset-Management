@@ -28,7 +28,7 @@ export const authOptions: NextAuthOptions = {
                 password: { label: "Password", type: "text" },
             },
 
-            async authorize(credentials): Promise<any> {
+            async authorize(credentials): Promise<{ id: string; email: string; username: string; isVerified: boolean } | null> {
                 if (!credentials?.identifier || !credentials?.password)
                     throw new Error("Missing email or password")
 
@@ -54,7 +54,12 @@ export const authOptions: NextAuthOptions = {
                     if (!isValid) {
                         throw new Error("Invalid Password");
                     }
-                    return user
+                    return {
+                        id: user._id.toString(),
+                        email: user.email,
+                        username: user.username,
+                        isVerified: user.isVerified
+                    }
 
 
 
@@ -72,20 +77,17 @@ export const authOptions: NextAuthOptions = {
     callbacks: {
         async jwt({ token, user }) {
             if (user) {
-                token._id = user._id?.toString(),
-                    token.isVerified = user.isVerified,
-                    token.username = user.username
-
+                token._id = user._id?.toString();
+                token.isVerified = user.isVerified;
+                token.username = user.username;
             }
             return token
         },
         async session({ session, token }) {
             if (token) {
-
-                session.user._id = token._id?.toString(),
-                    session.user.isVerified = token.isVerified,
-                    session.user.username = token.username
-
+                session.user._id = token._id?.toString();
+                session.user.isVerified = token.isVerified;
+                session.user.username = token.username;
             }
             return session
         },

@@ -9,6 +9,7 @@ import { IoIosInformationCircleOutline } from "react-icons/io";
 import { IoMdAdd } from "react-icons/io";
 import dynamic from "next/dynamic";
 
+import { RiHome9Line } from "react-icons/ri";
 
 import DashboardContent from "@/components/DashboardContent";
 import AccountsContent from "@/components/AccountsContent";
@@ -96,28 +97,53 @@ useEffect(()=>{
 
   // This page will redirect, but show header while redirecting
   return (
-    <div className="">
-      <header className="w-full h-20 flex justify-center px-12 items-center relative">
-        <div className="flex items-center gap-2 justify-between w-96 h-10 px-4 rounded-3xl shadow-lg shadow-blue-400/40">
-          <p className="text-sm cursor-pointer text-black/80" onClick={()=>setActiveSection('transactions')}>Transactions</p>
-          <p className="text-sm cursor-pointer text-black/80" onClick={()=>setActiveSection('accounts')}>Accounts</p>
-          <p className="text-sm cursor-pointer text-black/80" onClick={()=>setActiveSection('profile')}>Profile</p>
+    <div className="min-h-screen bg-gray-50">
+      {/* Mobile-first responsive header */}
+      <header className="w-full h-16 md:h-20 flex relative justify-center px-4 md:px-12 items-center relative bg-white shadow-sm">
+        {/* Mobile menu button - only visible on small screens */}
+        <RiHome9Line 
+          onClick={()=>setActiveSection('dashboard')} 
+          className="cursor-pointer absolute left-4 md:left-16" 
+          size={20} 
+          color="black" 
+          opacity={0.7}
+        />
+        
+        {/* Navigation - responsive design */}
+        <div className="flex items-center gap-1 md:gap-2 justify-between w-full max-w-sm md:w-96 h-8 md:h-10 px-2 md:px-4 rounded-2xl md:rounded-3xl shadow-lg shadow-blue-400/40 bg-white">
+          <p className="text-xs md:text-sm cursor-pointer text-black/80 hover:text-black transition-colors" onClick={()=>setActiveSection('transactions')}>Transactions</p>
+          <p className="text-xs md:text-sm cursor-pointer text-black/80 hover:text-black transition-colors" onClick={()=>setActiveSection('accounts')}>Accounts</p>
+          <p className="text-xs md:text-sm cursor-pointer text-black/80 hover:text-black transition-colors" onClick={()=>setActiveSection('profile')}>Profile</p>
           <div className="relative">
-            <p className="text-sm cursor-pointer text-black/80" onClick={() => setShowProfile((prev) => !prev)} >Settings</p>
+            <p className="text-xs md:text-sm cursor-pointer text-black/80 hover:text-black transition-colors" onClick={() => setShowProfile((prev) => !prev)} >Settings</p>
             {
-              showProfile && <div className="absolute top-8 right-0 w-36 bg-white border border-gray-200 rounded-lg shadow-2xl px-2 py-4 gap-4 flex flex-col justify-start items-start z-10">
-                <div className="flex items-center gap-2 cursor-pointer hover:bg-slate-200 w-full px-2 py-1 rounded"><span><IoIosInformationCircleOutline color="black" size={20} /></span><p>Profile</p></div>
-                <div className="flex items-center gap-2 cursor-pointer hover:bg-slate-200 w-full px-2 py-1 rounded" onClick={logout}><span><IoIosLogOut color="red" size={20} /></span> <p>Logout</p></div>
-              </div>
+              showProfile && (
+                <div className="absolute top-6 md:top-8 right-0 w-32 md:w-36 bg-white border border-gray-200 rounded-lg shadow-2xl px-2 py-3 md:py-4 gap-2 md:gap-4 flex flex-col justify-start items-start z-10">
+                  <div className="flex items-center gap-2 cursor-pointer hover:bg-slate-200 w-full px-2 py-1 rounded transition-colors">
+                    <span><IoIosInformationCircleOutline color="black" size={16} /></span>
+                    <p className="text-xs md:text-sm">Profile</p>
+                  </div>
+                  <div className="flex items-center gap-2 cursor-pointer hover:bg-slate-200 w-full px-2 py-1 rounded transition-colors" onClick={logout}>
+                    <span><IoIosLogOut color="red" size={16} /></span> 
+                    <p className="text-xs md:text-sm">Logout</p>
+                  </div>
+                </div>
+              )
             }
           </div>
         </div>
       </header>
-       {
-         activeSection === "dashboard" ? <DashboardContent transactions={transactions}/> :(activeSection ==="transactions"?<TransactionsContent transactions={transactions}/>:(activeSection==="accounts"?<AccountsContent/>:<ProfileContent/>))
-       }
       
-      
+      {/* Main content area - responsive container */}
+      <main className="w-full min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)]">
+        {
+          activeSection === "dashboard" ? <DashboardContent transactions={transactions}/> :(
+            activeSection === "transactions" ? <TransactionsContent transactions={transactions}/> :(
+              activeSection === "accounts" ? <AccountsContent/> : <ProfileContent/>
+            )
+          )
+        }
+      </main>
     </div>
   );
 }

@@ -26,8 +26,23 @@ import axios from "axios";
   });
 
 
+interface Transaction {
+  type: string;
+  amount: number;
+  category: string;
+  description: string;
+  date: string;
+  created_at: string;
+}
+
+interface Asset {
+  name: string;
+  value: number;
+  holdBalance?: number;
+}
+
 interface DashboardContentProps {
-  transactions: any[];
+  transactions: Transaction[];
 }
 
 const DashboardContent = ({ transactions }: DashboardContentProps) => {
@@ -39,8 +54,8 @@ const DashboardContent = ({ transactions }: DashboardContentProps) => {
 
     // Create data array for the pie chart
    
-    const [asset,setAsset] = useState<any []>([])
-    const [income,setIncome] = useState<any []>([]); 
+    const [asset,setAsset] = useState<Asset[]>([])
+    const [income,setIncome] = useState<Transaction[]>([]); 
     const [loading,setLoading] = useState(true);
     const [holdBalance,setHoldBalance] = useState(0)
     const [incomeThisMonth,setIncomeThisMonth] = useState(0);
@@ -66,7 +81,7 @@ const DashboardContent = ({ transactions }: DashboardContentProps) => {
 
         const newAsset = data.asset
         setAsset(newAsset);
-        const cash = (newAsset || []).find((a:any)=>a.name === 'cash')
+        const cash = (newAsset || []).find((a: Asset)=>a.name === 'cash')
         setHoldBalance(cash?.holdBalance || 0)
         console.log(newAsset)
         setLoading(false)
@@ -160,11 +175,22 @@ const DashboardContent = ({ transactions }: DashboardContentProps) => {
        'shares capital': '#374151'
      };
 
-     let incomeData = income.map((inc)=>({
-       name: inc.category,
-       value: inc.amount,
-       color: categoryColors[inc.category.toLowerCase()] || '#9ca3af'
-     }))
+     // Consolidate income data by category to avoid duplicate slices
+     const consolidatedIncome = income.reduce((acc, inc) => {
+       const category = inc.category.toLowerCase();
+       if (acc[category]) {
+         acc[category].value += Number(inc.amount) || 0;
+       } else {
+         acc[category] = {
+           name: inc.category,
+           value: Number(inc.amount) || 0,
+           color: categoryColors[category] || '#9ca3af'
+         };
+       }
+       return acc;
+     }, {} as { [key: string]: { name: string; value: number; color: string } });
+
+     let incomeData = Object.values(consolidatedIncome);
      
      // If no income data, show some test data for debugging
      if (incomeData.length === 0 || !incomeData.some(item => item.value > 0)) {
@@ -238,87 +264,98 @@ const DashboardContent = ({ transactions }: DashboardContentProps) => {
   const allReady = assetsReady && transactionsReady
 
   return (
-   
-    <main className="py-2 px-12 flex justify-start h-[calc(100vh-5rem)] gap-4">
-    {!allReady ? (
-      <div className="w-full h-full flex items-center justify-center">
-        <div className="flex items-center gap-3 text-gray-600">
-          <div className="animate-spin rounded-full h-6 w-6 border-t-2 border-b-2 border-gray-400"></div>
-          <span>Preparing your dashboard...</span>
-        </div>
-      </div>
-    ) : (
-    <>
-    <div className="w-7/11 flex flex-col py-4 justify-start gap-2 h-full">
-      {/* Container for the cards */}
-      <div className="flex justify-between h-50 w-full">
-        {/* Your Card components here */}
-        <div className="w-56 h-14">
-          <Card className="shadow-lg shadow-blue-400/40 rounded-lg">
-            <CardHeader>
-              <CardTitle>Total Income</CardTitle>
-              <CardDescription>Income this month</CardDescription>
-            </CardHeader>
-            <CardContent>+{incomeThisMonth.toLocaleString()}</CardContent>
-          </Card>
-        </div>
-        <div className="w-56 h-14">
-        <Card className="shadow-lg shadow-blue-400/40 rounded-lg">              <CardHeader>
-              <CardTitle>Total Expenses</CardTitle>
-              <CardDescription>Expenses this month</CardDescription>
-            </CardHeader>
-            <CardContent>-36000</CardContent>
-          </Card>
-        </div>
-        <div className="w-66 h-14 ">
-          <Card className="bg-black text-white shadow-lg shadow-blue-400/40 rounded-lg">
-            <CardHeader>
-              <CardTitle className="text-[#fbc401]">Hold Balance</CardTitle>
-              <CardDescription className="text-white">Remaining Balance</CardDescription>
-            </CardHeader>
-            <CardContent className="">{holdBalance}</CardContent>
-          </Card>
-        </div>
-      </div>
-
-      {/* This is the div for the graph, now a sibling to the cards container */}
-      <div className="h-full w-full flex flex-col  relative  shadow-xl    shadow-blue-400/40 rounded-lg px-4">
-        {/* Net Asset Management Header */}
-        <div className="px-4 py-2 overflow-hidden flex justify-between rounded-xl w-full h-16 mb-2">
-          <div className="flex flex-col items-start gap-1">
-           <h1 className="font-semibold text-lg text-gray-600">Net Asset Management</h1>
-           <p className="text-sm text-gray-500">Track your asset performance over time</p>
-          </div>
-          <div className="w-56 h-14 rounded-xl shadow-xl bg-gradient-to-r from-black from-0% via-black via-50% to-yellow-600/30 to-100% py-4 shadow-blue-400/40 flex justify-center items-center">
-            <p className="text-xl font-semibold text-white">Rs. {loading ? "------" : netAsset.toLocaleString()}</p>
+    <main className="py-2 px-4 md:px-12 flex flex-col lg:flex-row justify-start h-[calc(100vh-4rem)] md:h-[calc(100vh-5rem)] gap-4">
+      {!allReady ? (
+        <div className="w-full h-full flex items-center justify-center">
+          <div className="flex items-center gap-3 text-gray-600">
+            <div className="animate-spin rounded-full h-6 w-6 border-t-2 border-b-2 border-gray-400"></div>
+            <span>Preparing your dashboard...</span>
           </div>
         </div>
-
-        {/* Line Chart for Asset Performance */}
-        <div className="flex-1 min-h-0">
-          {assetData.length > 0 ? (
-            
-            <LineGraph data={assetData} />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center">
-              <div className="text-gray-500">No asset data available</div>
+      ) : (
+        <>
+          {/* Left side - Cards and Line Chart */}
+          <div className="w-full lg:w-7/11 flex flex-col py-2 md:py-4 justify-start gap-2 h-full">
+            {/* Container for the cards - responsive grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 w-full">
+              {/* Total Income Card */}
+              <div className="w-full">
+                <Card className="shadow-lg shadow-blue-400/40 rounded-lg h-auto">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-sm md:text-base">Total Income</CardTitle>
+                    <CardDescription className="text-xs">Income this month</CardDescription>
+                  </CardHeader>
+                  <CardContent className="pt-0">
+                    <p className="text-lg md:text-lg font-regular text-green-600">+{incomeThisMonth.toLocaleString()}</p>
+                  </CardContent>
+                </Card>
+              </div>
+              
+              {/* Total Expenses Card */}
+              <div className="w-full">
+                <Card className="shadow-lg shadow-blue-400/40 rounded-lg h-auto">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-sm md:text-base">Total Expenses</CardTitle>
+                    <CardDescription className="text-xs">Expenses this month</CardDescription>
+                  </CardHeader>
+                  <CardContent className="pt-0">
+                    <p className="text-lg md:text-lg font-regular text-red-600">-36000</p>
+                  </CardContent>
+                </Card>
+              </div>
+              
+              {/* Hold Balance Card */}
+              <div className="w-full sm:col-span-2 lg:col-span-1">
+                <Card className="bg-black text-white shadow-lg shadow-blue-400/40 rounded-lg h-auto">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-sm md:text-base text-[#fbc401]">Hold Balance</CardTitle>
+                    <CardDescription className="text-white text-xs">Remaining Balance</CardDescription>
+                  </CardHeader>
+                  <CardContent className="pt-0">
+                    <p className="text-lg md:text-xl font-semibold text-white">{holdBalance}</p>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
-          )}
-        </div>
+
+            {/* Line Chart Section - responsive */}
+            <div className="h-full w-full flex flex-col relative shadow-xl shadow-blue-400/40 rounded-lg px-2 md:px-4 mt-2">
+              {/* Net Asset Management Header - responsive */}
+              <div className="px-2 md:px-4 py-2 overflow-hidden flex flex-col sm:flex-row justify-between rounded-xl w-full min-h-16 mb-2 gap-2">
+                <div className="flex flex-col items-start gap-1">
+                  <h1 className="font-semibold text-base md:text-lg text-gray-600">Net Asset Management</h1>
+                  <p className="text-xs md:text-sm text-gray-500">Track your asset performance over time</p>
+                </div>
+                <div className="w-full sm:w-56 h-12 sm:h-14 rounded-xl shadow-xl bg-gradient-to-r from-black from-0% via-black via-50% to-yellow-600/30 to-100% py-2 md:py-4 shadow-blue-400/40 flex justify-center items-center">
+                  <p className="text-lg md:text-xl font-semibold text-white">Rs. {loading ? "------" : netAsset.toLocaleString()}</p>
+                </div>
+              </div>
+
+              {/* Line Chart for Asset Performance */}
+              <div className="flex-1 min-h-0">
+                {assetData.length > 0 ? (
+                  <LineGraph data={assetData} />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center">
+                    <div className="text-gray-500 text-sm">No asset data available</div>
+                  </div>
+                )}
+              </div>
+                
+              {/* 3D Cube - hidden on mobile, visible on larger screens */}
+              <div className="hidden lg:block w-30 absolute shadow-grey-700 shadow-md top-1/2 -right-30 h-30 rounded-full -translate-x-1/2 -translate-y-7/8 bg-white z-99">
+                <Cube />
+              </div>
+            </div>
+          </div>
           
-        <div className="w-30 absolute shadow-grey-700 shadow-md top-1/2 -right-30 h-30 rounded-full -translate-x-1/2 -translate-y-7/8 bg-white  z-99">
-          <Cube />
-        </div>
-       
-      </div>
-    </div>
-    <div className="w-4/11 h-full relative overflow-hidden flex "  >
-      <IncomePieChart data={incomeData} result={result} isSummarizing={isSummarizing} />
-        
-    </div>
-    </>
-    )}
-  </main>
+          {/* Right side - Pie Chart - responsive */}
+          <div className="w-full lg:w-4/11 h-80 lg:h-full relative overflow-hidden flex mt-4 lg:mt-0">
+            <IncomePieChart data={incomeData} result={result} isSummarizing={isSummarizing} />
+          </div>
+        </>
+      )}
+    </main>
   )
 }
 

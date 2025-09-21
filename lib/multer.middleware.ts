@@ -1,13 +1,13 @@
 import multer from "multer"
+import { Request } from "express"
 
 const storage = multer.diskStorage({
-    destination:function (req,res,cb:any){
-        cb(null,'./public/images')
+    destination: function (req: Request, res: any, cb: (error: Error | null, destination: string) => void) {
+        cb(null, './public/images')
     },
-    filename:function(req,file,cb:any){
-        cb(null,file.originalname)
+    filename: function (req: Request, file: Express.Multer.File, cb: (error: Error | null, filename: string) => void) {
+        cb(null, file.originalname)
     }
-
 })
 
 export const uplaod  = multer({

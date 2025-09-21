@@ -74,23 +74,23 @@ const AccountsContent = () => {
   }
 
   return (
-    <div className="p-6 space-y-6 min-h-screen bg-background">
+    <div className="p-4 md:p-6 space-y-4 md:space-y-6 min-h-screen bg-background">
       <div className="space-y-2">
-        <h1 className="text-xl font-semibold text-foreground">Asset Management</h1>
-        <p className="text-sm text-muted-foreground">Add and track your financial assets</p>
+        <h1 className="text-lg md:text-xl font-semibold text-foreground">Asset Management</h1>
+        <p className="text-xs md:text-sm text-muted-foreground">Add and track your financial assets</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
         <Card className="border-2 bg-gradient-to-r from-black to-yellow-600 p-[1px]">
           <div className="bg-background rounded-lg">
-            <CardHeader className="pb-4">
-              <CardTitle className="text-lg font-medium flex items-center gap-2">
-                <PlusCircle className="h-5 w-5" />
-                Add New Asset
+            <CardHeader className="pb-3 md:pb-4">
+              <CardTitle className="text-base md:text-lg font-medium flex items-center gap-2">
+                <PlusCircle className="h-4 w-4 md:h-5 md:w-5" />
+                <span className="text-sm md:text-base">Add New Asset</span>
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
-              <form onSubmit={handleSubmit} className="space-y-4">
+            <CardContent className="space-y-3 md:space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-3 md:space-y-4">
                 <div className="space-y-2">
                   <Label className="text-sm font-medium">Asset Type</Label>
                   <Select value={formData.type} onValueChange={(value) => handleChange("type", value)}>
@@ -216,29 +216,29 @@ const AccountsContent = () => {
         </Card>
 
         <Card className="border border-border">
-          <CardHeader className="pb-4">
-            <CardTitle className="text-lg font-medium">Asset Overview</CardTitle>
+          <CardHeader className="pb-3 md:pb-4">
+            <CardTitle className="text-base md:text-lg font-medium">Asset Overview</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="space-y-4">
-              <div className="grid grid-cols-3 gap-4">
-                <div className="text-center p-4 rounded-lg bg-muted/50">
-                  <Wallet className="h-6 w-6 mx-auto mb-2 text-blue-600" />
-                  <div className="text-sm font-medium">Liquid</div>
+            <div className="space-y-3 md:space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
+                <div className="text-center p-3 md:p-4 rounded-lg bg-muted/50">
+                  <Wallet className="h-5 w-5 md:h-6 md:w-6 mx-auto mb-2 text-blue-600" />
+                  <div className="text-xs md:text-sm font-medium">Liquid</div>
                   <div className="text-xs text-muted-foreground">Cash & Savings</div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-muted/50">
-                  <TrendingUp className="h-6 w-6 mx-auto mb-2 text-green-600" />
-                  <div className="text-sm font-medium">Investment</div>
+                <div className="text-center p-3 md:p-4 rounded-lg bg-muted/50">
+                  <TrendingUp className="h-5 w-5 md:h-6 md:w-6 mx-auto mb-2 text-green-600" />
+                  <div className="text-xs md:text-sm font-medium">Investment</div>
                   <div className="text-xs text-muted-foreground">Stocks & Funds</div>
                 </div>
-                <div className="text-center p-4 rounded-lg bg-muted/50">
-                  <Home className="h-6 w-6 mx-auto mb-2 text-purple-600" />
-                  <div className="text-sm font-medium">Physical</div>
+                <div className="text-center p-3 md:p-4 rounded-lg bg-muted/50">
+                  <Home className="h-5 w-5 md:h-6 md:w-6 mx-auto mb-2 text-purple-600" />
+                  <div className="text-xs md:text-sm font-medium">Physical</div>
                   <div className="text-xs text-muted-foreground">Property & Assets</div>
                 </div>
               </div>
-              <div className="text-center text-sm text-muted-foreground">
+              <div className="text-center text-xs md:text-sm text-muted-foreground">
                 Add your first asset to see detailed analytics
               </div>
             </div>
