@@ -15,6 +15,8 @@ import AccountsContent from "@/components/AccountsContent";
 import TransactionsContent from "@/components/TransactionsContent";
 import ProfileContent from "@/components/ProfileContent";
 import axios from "axios";
+import type { IncomeInterface } from "@/models/Income";
+import type { ExpenseInterface } from "@/models/Expense";
 
 // Use the same Transaction interface as DashboardContent
 interface Transaction {
@@ -25,6 +27,9 @@ interface Transaction {
   date: string;
   created_at: string;
 }
+
+// Type for TransactionsContent component
+type TransactionContentType = IncomeInterface | ExpenseInterface;
 
 
 export default function Home() {
@@ -147,7 +152,7 @@ useEffect(()=>{
       <main className="w-full min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)]">
         {
           activeSection === "dashboard" ? <DashboardContent transactions={transactions}/> :(
-            activeSection === "transactions" ? <TransactionsContent transactions={transactions as any}/> :(
+            activeSection === "transactions" ? <TransactionsContent transactions={transactions as unknown as TransactionContentType[]}/> :(
               activeSection === "accounts" ? <AccountsContent/> : <ProfileContent/>
             )
           )
