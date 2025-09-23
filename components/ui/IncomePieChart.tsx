@@ -36,17 +36,11 @@ const IncomePieChart = ({ data, result, isSummarizing }: IncomePieChartProps) =>
   
   // Default data if no data is provided
   const defaultData = [
-    { name: 'Salary', value: 0, color: '#ffffff' },
-    { name: 'Freelance', value: 0, color: '#e5e7eb' },
-    { name: 'Investments', value: 0, color: '#d1d5db' },
-    { name: 'Other', value: 0, color: '#9ca3af' },
+    { name: 'No Data', value: 1, color: '#9ca3af' },
   ];
 
-  console.log('IncomePieChart received data:', data);
-  console.log('IncomePieChart data length:', data?.length);
-  
   const chartData = data && data.length > 0 ? data : defaultData;
-  console.log('IncomePieChart using chartData:', chartData);
+  
   useEffect(() => {
     setIsMounted(true);
   }, []);
@@ -65,52 +59,38 @@ const IncomePieChart = ({ data, result, isSummarizing }: IncomePieChartProps) =>
       <div className="flex-[0.4] flex items-center justify-center">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
-          <Pie
-  data={chartData}
-  cx="50%"
-  cy="50%"
-  labelLine={false}
-  // @ts-expect-error - Type compatibility issue with Recharts ImplicitLabelListType
-  label={((props: LabelProps) => {
-    const { name, percent, cx, cy, midAngle, outerRadius } = props || {};
-    const RADIAN = Math.PI / 180;
-    const safeOuter = typeof outerRadius === 'number' ? outerRadius : 0;
-    const safeCx = typeof cx === 'number' ? cx : typeof cx === 'string' ? parseFloat(cx) : 0;
-    const safeCy = typeof cy === 'number' ? cy : typeof cy === 'string' ? parseFloat(cy) : 0;
-    const safeMid = typeof midAngle === 'number' ? midAngle : 0;
-    const radius = safeOuter + 30;
-    const x = safeCx + radius * Math.cos(-safeMid * RADIAN);
-    const y = safeCy + radius * Math.sin(-safeMid * RADIAN);
-
-    return (
-      <text 
-        x={x} 
-        y={y} 
-        fill="white" 
-        textAnchor={x > safeCx ? 'start' : 'end'} 
-        dominantBaseline="central"
-        fontSize="11"
-        fontWeight="600"
-        style={{ 
-          textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
-          pointerEvents: 'none'
-        }}
-      >
-        {`${name ?? ''} ${typeof percent === 'number' ? (percent * 100).toFixed(0) : '0'}%`}
-      </text>
-    );
-  }) as unknown as React.ComponentType<Record<string, unknown>>}
-  outerRadius={60}
-  fill="#8884d8"
-  dataKey="value"
-  stroke="#ffffff"
-  strokeWidth={1}
->
-  {chartData.map((entry, index) => (
-    <Cell key={`cell-${index}`} fill={entry.color} />
-  ))}
-</Pie>
-
+            <Pie
+              data={chartData}
+              cx="50%"
+              cy="50%"
+              labelLine={false}
+              label={({ name, percent }: any) => (
+                <text 
+                  x={0} 
+                  y={0} 
+                  fill="white" 
+                  textAnchor="middle" 
+                  dominantBaseline="central"
+                  fontSize="10"
+                  fontWeight="500"
+                  style={{ 
+                    textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
+                    pointerEvents: 'none'
+                  }}
+                >
+                  {`${name} ${(percent * 100).toFixed(0)}%`}
+                </text>
+              )}
+              outerRadius={80}
+              fill="#8884d8"
+              dataKey="value"
+              stroke="#ffffff"
+              strokeWidth={2}
+            >
+              {chartData.map((entry, index) => (
+                <Cell key={`cell-${index}`} fill={entry.color} />
+              ))}
+            </Pie>
           </PieChart>
         </ResponsiveContainer>
       </div>

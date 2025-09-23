@@ -41,7 +41,6 @@ interface DashboardContentProps {
 }
 
 const DashboardContent = ({ transactions }: DashboardContentProps) => {
-  console.log(transactions)
 
     // Create data array for the pie chart
    
@@ -68,13 +67,10 @@ const DashboardContent = ({ transactions }: DashboardContentProps) => {
         
         
         const {data} = await axios.get('/api/get-asset');
-        console.log(data.asset);
-
         const newAsset = data.asset
         setAsset(newAsset);
         const cash = (newAsset || []).find((a: Asset)=>a.name === 'cash')
         setHoldBalance(cash?.holdBalance || 0)
-        console.log(newAsset)
         setLoading(false)
         setAssetsReady(true)
       } catch (error) {
@@ -90,12 +86,7 @@ const DashboardContent = ({ transactions }: DashboardContentProps) => {
    },[])
 
    useEffect(() => {
-    console.log('All transactions:', transactions)
-    console.log('All assets:', asset)
-    
     const incomeTransactions = transactions.filter((tran)=>(tran.type === "income"));
-
-    console.log(incomeTransactions)
    const now = new Date();
    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
    const startOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
@@ -125,8 +116,6 @@ const DashboardContent = ({ transactions }: DashboardContentProps) => {
     const netStockAssets = stockAssets.reduce((sum, asset)=> sum + asset.value, 0)
 
     const finalNetAsset = netCashAssets + netStockAssets
-    console.log('Final Net Asset (assets only):', finalNetAsset)
-
     return finalNetAsset
   }, [asset])
 
@@ -148,22 +137,21 @@ const DashboardContent = ({ transactions }: DashboardContentProps) => {
       assetData.push({ name: 'stocks', value: netStockAssets })
     }
     
-    console.log('Asset data for line graph:', assetData)
     return assetData
   }, [asset])
 
   // unified loader depends only on assets and transactions readiness
 
 
-     // Define colors for different income categories
+     // Define colors for different income categories - grey and white shades
      const categoryColors: { [key: string]: string } = {
        'salary': '#ffffff',
-       'freelance': '#e5e7eb',
-       'business': '#d1d5db',
-       'bonuses': '#9ca3af',
-       'insurance payouts': '#6b7280',
-       'selling items': '#4b5563',
-       'shares capital': '#374151'
+       'freelance': '#f3f4f6',
+       'business': '#e5e7eb',
+       'bonuses': '#d1d5db',
+       'insurance payouts': '#9ca3af',
+       'selling items': '#6b7280',
+       'shares capital': '#4b5563'
      };
 
      // Consolidate income data by category to avoid duplicate slices
@@ -187,17 +175,11 @@ const DashboardContent = ({ transactions }: DashboardContentProps) => {
      if (incomeData.length === 0 || !incomeData.some(item => item.value > 0)) {
        incomeData = [
          { name: 'Salary', value: 4000, color: '#ffffff' },
-         { name: 'Freelance', value: 2000, color: '#e5e7eb' },
-         { name: 'Investments', value: 1000, color: '#d1d5db' },
-         { name: 'Other', value: 500, color: '#9ca3af' },
+         { name: 'Freelance', value: 2000, color: '#f3f4f6' },
+         { name: 'Investments', value: 1000, color: '#e5e7eb' },
+         { name: 'Other', value: 500, color: '#d1d5db' },
        ];
-       console.log('Using fallback test data for pie chart');
      }
-     
-     console.log('Income data for pie chart:', incomeData)
-     console.log('Income array:', income)
-     console.log('Income data length:', incomeData.length)
-     console.log('Income data has values > 0:', incomeData.some(item => item.value > 0))
 
     const [result,setResult ] =useState('')
     const [isSummarizing, setIsSummarizing] = useState(false)
@@ -229,7 +211,6 @@ const DashboardContent = ({ transactions }: DashboardContentProps) => {
             });
             
             const data  = await response.json();
-            console.log(data)
             if (response.ok && data.success) {
               setResult(data.result);
             } else {
@@ -238,14 +219,17 @@ const DashboardContent = ({ transactions }: DashboardContentProps) => {
             }
           } catch (error) {
             console.error('Fetch Error:', error);
-            setResult('Unable to generate analysiss at this time.');
+            setResult('Unable to generate analysis at this time.');
           }
     
           setIsSummarizing(false);
         };
         
-        fetchResponse();
-      },[incomeData])
+        // Only call API if we have real data and haven't already called it
+        if (incomeData.length > 0 && incomeData.some(item => item.value > 0) && !isSummarizing) {
+          fetchResponse();
+        }
+      },[income]) // Use income instead of incomeData to prevent infinite loops
     
 
       

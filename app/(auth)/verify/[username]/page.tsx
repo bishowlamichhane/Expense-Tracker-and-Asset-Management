@@ -17,7 +17,6 @@ const VerifyEmail = () => {
     const [isVerifying, setIsVerifying] = useState(false);
     const router = useRouter();
     const params = useParams<{ username: string }>();
-    console.log(params.username)
     const form = useForm<z.infer<typeof VerifySchema>>({
         resolver: zodResolver(VerifySchema),
         defaultValues: {
@@ -27,7 +26,6 @@ const VerifyEmail = () => {
 
     const onSubmit = async (data: z.infer<typeof VerifySchema>) => {
         setIsVerifying(true)
-        console.log(data.code)
         try {
             const response = await axios.post('/api/auth/verifyCode', {
                 username: params.username,
