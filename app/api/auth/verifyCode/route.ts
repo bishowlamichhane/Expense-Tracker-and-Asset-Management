@@ -1,7 +1,6 @@
 import { connectDB } from "@/lib/db";
 import User from "@/models/User";
 import { NextRequest, NextResponse } from "next/server";
-import { success } from "zod";
 
 
 export async function POST(req: NextRequest) {
