@@ -75,7 +75,7 @@ const LoginPage = () => {
         } catch (error) {
             console.error("Error in signup of user")
             const axiosError = error as AxiosError<ApiResponse>;
-            let errorMessage = axiosError.response?.data.message ?? "Error signing up username"
+            const errorMessage = axiosError.response?.data.message ?? "Error signing up username"
             toast.error(errorMessage, { duration: 2000 })
             setIsSubmitting(false)
 

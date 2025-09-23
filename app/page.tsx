@@ -3,11 +3,10 @@
 import { useRouter } from "next/navigation"
 import { signOut, useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
-import { FaRegUser } from "react-icons/fa6";
+
 import { IoIosLogOut } from "react-icons/io";
 import { IoIosInformationCircleOutline } from "react-icons/io";
-import { IoMdAdd } from "react-icons/io";
-import dynamic from "next/dynamic";
+
 
 import { RiHome9Line } from "react-icons/ri";
 
@@ -17,16 +16,26 @@ import TransactionsContent from "@/components/TransactionsContent";
 import ProfileContent from "@/components/ProfileContent";
 import axios from "axios";
 
+// Use the same Transaction interface as DashboardContent
+interface Transaction {
+  type: string;
+  amount: number;
+  category: string;
+  description: string;
+  date: string;
+  created_at: string;
+}
+
 
 export default function Home() {
 
 
   const sections = ["dashboard","transactions","accounts","profile","settings"]
   const [activeSection,setActiveSection] = useState(sections[0])
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const [showProfile, setShowProfile] = useState(false)
   const router = useRouter();
-  const [transactions,setTransactions] = useState<any[]>([])
+  const [transactions,setTransactions] = useState<Transaction[]>([])
   
   useEffect(()=>{
     const fetchIncome = async()=>{
@@ -138,7 +147,7 @@ useEffect(()=>{
       <main className="w-full min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-5rem)]">
         {
           activeSection === "dashboard" ? <DashboardContent transactions={transactions}/> :(
-            activeSection === "transactions" ? <TransactionsContent transactions={transactions}/> :(
+            activeSection === "transactions" ? <TransactionsContent transactions={transactions as any}/> :(
               activeSection === "accounts" ? <AccountsContent/> : <ProfileContent/>
             )
           )

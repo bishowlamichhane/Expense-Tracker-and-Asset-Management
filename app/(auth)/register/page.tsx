@@ -1,7 +1,7 @@
 
 'use client'
 
-import React, { useDebugValue, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import * as z from 'zod'
 import { useForm } from 'react-hook-form'
 
@@ -18,7 +18,7 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Loader2 } from 'lucide-react'
 import { PasswordStrength } from '@/components/ui/password-strength'
-const page = () => {
+const RegisterPage = () => {
     const [username, setUsername] = useState('')
     const [usernameMessage, setUsernameMessage] = useState('')
     const [isCheckingUsername, setIsCheckingUsername] = useState(false)
@@ -49,7 +49,7 @@ const page = () => {
                 setUsernameMessage('')
                 try {
                     const response = await axios.get(`/api/check-username-unique?username=${username.toLowerCase()}`)
-                    let message = response.data.message
+                    const message = response.data.message
                     setUsernameMessage(message)
                 } catch (error) {
                     const axiosError = error as AxiosError<ApiResponse>;
@@ -79,7 +79,7 @@ const page = () => {
         } catch (error) {
             console.error("Error in signup of user")
             const axiosError = error as AxiosError<ApiResponse>;
-            let errorMessage = axiosError.response?.data.message ?? "Error signing up username"
+            const errorMessage = axiosError.response?.data.message ?? "Error signing up username"
             toast.error(errorMessage, { duration: 2000 })
             setIsSubmitting(false)
 
@@ -181,4 +181,4 @@ const page = () => {
     )
 }
 
-export default page
+export default RegisterPage
