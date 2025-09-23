@@ -14,7 +14,7 @@ export async function GET(req:NextRequest){
 
 
         await connectDB();
-        let income = await Income.find().populate("paymentMethod");
+        const income = await Income.find().populate("paymentMethod");
 
         if(income.length === 0){
             return NextResponse.json({

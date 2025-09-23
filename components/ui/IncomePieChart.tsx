@@ -6,8 +6,7 @@ import {
   PieChart,
   Pie,
   Cell,
-  ResponsiveContainer,
-  Legend
+  ResponsiveContainer
 } from 'recharts';
 
 interface IncomeData {
@@ -61,7 +60,7 @@ const IncomePieChart = ({ data, result, isSummarizing }: IncomePieChartProps) =>
               cx="50%"
               cy="50%"
               labelLine={false}
-              label={(props: any) => {
+              label={(props: Record<string, unknown>) => {
                 const { name, percent, cx, cy, midAngle, outerRadius } = props || {};
                 const RADIAN = Math.PI / 180;
                 const safeOuter = typeof outerRadius === 'number' ? outerRadius : 0;

@@ -68,12 +68,22 @@ const LineGraph = ({ data }: LineGraphProps) => {
     'Crypto': '#8b5cf6', // Purple
   };
 
-  const CustomTooltip = ({ active, payload, label }: any) => {
+  interface CustomTooltipProps {
+    active?: boolean;
+    payload?: Array<{
+      dataKey: string;
+      value: number;
+      color: string;
+    }>;
+    label?: string;
+  }
+
+  const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-black/90 border border-yellow-400/30 rounded-lg p-3 shadow-lg">
           <p className="text-yellow-400 font-semibold mb-2">{label}</p>
-          {payload.map((entry: any, index: number) => (
+          {payload.map((entry, index) => (
             <p key={index} className="text-white text-sm">
               <span style={{ color: entry.color }}>●</span> {entry.dataKey}: {entry.value}%
             </p>

@@ -11,8 +11,13 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Badge } from "@/components/ui/badge"
 import { Upload, TrendingUp, TrendingDown, Calendar, DollarSign, FileText, CreditCard } from "lucide-react"
+import type { IncomeInterface } from "@/models/Income"
+import type { ExpenseInterface } from "@/models/Expense"
 
-const TransactionsContent = ({ transactions }: { transactions: any[] }) => {
+// Union type for transactions
+type Transaction = IncomeInterface | ExpenseInterface
+
+const TransactionsContent = ({ transactions }: { transactions: Transaction[] }) => {
   const [selected, setSelected] = useState("income")
   const [incomeType, setIncomeType] = useState("regular")
   const [expenseType, setExpenseType] = useState("fixed")
@@ -546,9 +551,14 @@ const TransactionsContent = ({ transactions }: { transactions: any[] }) => {
             <CardContent>
               <div className="space-y-3 md:space-y-4">
                 {transactions
-                  .sort((a: any, b: any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+                  .sort((a: Transaction, b: Transaction) => {
+                    // Sort by date field instead of created_at ObjectId
+                    const dateA = new Date(a.date).getTime()
+                    const dateB = new Date(b.date).getTime()
+                    return dateB - dateA
+                  })
                   .slice(0, 5)
-                  .map((transaction: any, index: number) => (
+                  .map((transaction: Transaction, index: number) => (
                     <div
                       key={index}
                       className="flex flex-col sm:flex-row sm:items-center justify-between p-3 md:p-4 bg-muted/30 rounded-xl border hover:shadow-md transition-all duration-200 hover:bg-muted/50 gap-2 sm:gap-0"
@@ -582,7 +592,7 @@ const TransactionsContent = ({ transactions }: { transactions: any[] }) => {
                           transaction.type === "income" ? "text-green-600" : "text-red-600"
                         }`}
                       >
-                        {transaction.type === "income" ? "+" : "-"}Rs.{transaction.amount}
+                        {transaction.type === "income" ? "+" : "-"}Rs.{transaction.amount.toString()}
                       </div>
                     </div>
                   ))}

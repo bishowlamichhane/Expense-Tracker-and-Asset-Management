@@ -36,7 +36,7 @@ export default function Home() {
       if(!data) 
         console.log("Error receiving data");
 
-      let incomeData = await data.income
+      const incomeData = await data.income
       setTransactions((prev)=>[...prev,...incomeData])
 
     }
@@ -53,7 +53,7 @@ useEffect(()=>{
     if(!data) 
       console.log("Error receiving data");
 
-    let expenseData = await data.expense
+    const expenseData = await data.expense
     setTransactions((prev)=>[...prev,...expenseData])
 
   }

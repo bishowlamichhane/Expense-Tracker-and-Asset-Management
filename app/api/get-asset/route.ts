@@ -14,7 +14,7 @@ export async function GET(req:NextRequest){
 
 
         await connectDB();
-        let asset = await Asset.find();
+        const asset = await Asset.find();
 
         if(asset.length === 0){
             return NextResponse.json({

@@ -14,7 +14,7 @@ export async function GET(req:NextRequest){
 
 
         await connectDB();
-        let expense = await Expense.find({});
+        const expense = await Expense.find({});
 
         if(expense.length === 0){
             return NextResponse.json({
