@@ -1,11 +1,11 @@
 import { authOptions } from "@/lib/authOptions";
 import { uploadBillsOnCloudinary } from "@/lib/coludinary";
 import { connectDB } from "@/lib/db";
-import Expense, { ExpenseInterface } from "@/models/Expense";
+import Expense from "@/models/Expense";
 import Asset from "@/models/Asset";
 import { getServerSession } from "next-auth";
 import { NextRequest, NextResponse } from "next/server";
-
+import { ExpenseInterface } from "@/models/Expense";
 export async function POST(req:NextRequest){
 
     try {
@@ -47,7 +47,7 @@ export async function POST(req:NextRequest){
 
       let billURL = "";
       if (bill) {
-        const uploaded = (await uploadBillsOnCloudinary(bill)) as any;
+        const uploaded = await uploadBillsOnCloudinary(bill) as { secure_url: string };
         billURL= uploaded.secure_url;
       }
       // For expenses, paymentMethod is currently a string (asset name). Find the asset.
@@ -59,7 +59,7 @@ export async function POST(req:NextRequest){
         );
       }
 
-      const newExpense = await Expense.create({
+      const newExpense = await Expense.create<ExpenseInterface>({
         amount: amountNum,
         category,
         type,

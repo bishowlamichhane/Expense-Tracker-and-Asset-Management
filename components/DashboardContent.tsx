@@ -2,20 +2,15 @@
 
 import { useEffect, useState, useMemo } from "react";
 import dynamic from "next/dynamic";
-import { MdOutlineFindInPage } from "react-icons/md";
 
 import Cube from "@/components/ui/Cube";
 import {  Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle, } from "@/components/ui/card";
 import axios from "axios";
 
-  const ExpenseBarChart = dynamic(()=>import('@/components/ui/ExpenseBarChart'),{
-    ssr: false,
-  });
 
   const IncomePieChart = dynamic(()=>import('@/components/ui/IncomePieChart'),{
     ssr: false,
@@ -47,10 +42,6 @@ interface DashboardContentProps {
 
 const DashboardContent = ({ transactions }: DashboardContentProps) => {
   console.log(transactions)
-    const SalaryValue = 4000
-    const FreelanceValue = 6000
-    const InvestmentsValue= 2000
-    const OtherVaule= 1000
 
     // Create data array for the pie chart
    
@@ -254,7 +245,7 @@ const DashboardContent = ({ transactions }: DashboardContentProps) => {
         };
         
         fetchResponse();
-      },[income.length])
+      },[incomeData])
     
 
       

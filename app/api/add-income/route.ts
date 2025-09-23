@@ -2,10 +2,10 @@ import { authOptions } from "@/lib/authOptions";
 import { uploadReceiptsOnCloudinary } from "@/lib/coludinary";
 import { connectDB } from "@/lib/db";
 import Asset from "@/models/Asset";
-import Income, { IncomeInterface } from "@/models/Income";
+import Income from "@/models/Income";
 import { getServerSession } from "next-auth";
 import { NextRequest, NextResponse } from "next/server";
-
+import { IncomeInterface } from "@/models/Income";
 export async function POST(req:NextRequest){
 
     try {
@@ -47,7 +47,7 @@ export async function POST(req:NextRequest){
 
       let receiptUrl = "";
       if (receipt) {
-        const uploaded = (await uploadReceiptsOnCloudinary(receipt)) as any;
+        const uploaded = await uploadReceiptsOnCloudinary(receipt) as { secure_url: string };
         receiptUrl = uploaded.secure_url;
       }
 
@@ -59,7 +59,7 @@ export async function POST(req:NextRequest){
         );
       }
 
-      const newIncome = await Income.create({
+      const newIncome = await Income.create<IncomeInterface>({
         amount: amountNum,
         category,
         type,

@@ -1,7 +1,7 @@
 
 'use client'
 
-import React, { useDebugValue, useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import * as z from 'zod'
 import { useForm } from 'react-hook-form'
 
@@ -9,7 +9,6 @@ import Link from "next/link"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from 'sonner'
 import { useRouter } from 'next/navigation'
-import { SignUpSchema } from '../../schemas/signUpSchema'
 import { AxiosError } from 'axios'
 import { ApiResponse } from '@/types/ApiResponse'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
@@ -18,7 +17,7 @@ import { Button } from '@/components/ui/button'
 import { Loader2 } from 'lucide-react'
 import { SignInSchema } from '@/app/schemas/signInSchema'
 import { signIn } from 'next-auth/react'
-const page = () => {
+const LoginPage = () => {
 
 
 
@@ -87,7 +86,7 @@ const page = () => {
         <div className='flex justify-center items-center min-h-screen bg-gray-100'>
             <div className='w-full max-w-md p-8 space-y-8 bg-white rounded-lg shadow-md'>
                 <div className='text-center'>
-                    <p className='mb-4'>Sign up to keep your finances on track</p>
+                    <p className='mb-4'>Sign in to keep your finances on track</p>
 
 
                 </div>
@@ -155,4 +154,4 @@ const page = () => {
     )
 }
 
-export default page
+export default LoginPage

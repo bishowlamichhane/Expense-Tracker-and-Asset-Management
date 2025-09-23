@@ -40,7 +40,7 @@ const VerifyEmail = () => {
         } catch (error) {
             console.error("Error in code verification")
             const axiosError = error as AxiosError<ApiResponse>;
-            let errorMessage = axiosError.response?.data.message ?? "Error verifying code"
+            const errorMessage = axiosError.response?.data.message ?? "Error verifying code"
             toast.error(errorMessage, { duration: 2000 })
             setIsVerifying(false)
         } finally {

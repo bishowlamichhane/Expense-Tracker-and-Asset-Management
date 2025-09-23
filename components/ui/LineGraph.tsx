@@ -129,7 +129,7 @@ const LineGraph = ({ data }: LineGraphProps) => {
             />
             <Tooltip content={<CustomTooltip />} />
             <Legend />
-            {chartData.map((asset, index) => (
+            {chartData.map((asset) => (
               <Line
                 key={asset.name}
                 type="monotone"

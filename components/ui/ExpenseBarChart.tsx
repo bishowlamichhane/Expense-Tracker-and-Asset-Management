@@ -21,7 +21,14 @@ interface ExpenseBarChartProps {
 }
 
 // Custom tooltip for showing only expense value
-const CustomTooltip = ({ active, payload }: any) => {
+interface CustomTooltipProps {
+  active?: boolean;
+  payload?: Array<{
+    value: number;
+  }>;
+}
+
+const CustomTooltip = ({ active, payload }: CustomTooltipProps) => {
   if (active && payload && payload.length) {
     return (
       <div className="text-sm font-semibold text-grey-600">
