@@ -15,6 +15,16 @@ interface IncomeData {
   color: string;
 }
 
+interface LabelProps {
+  name?: string;
+  percent?: number;
+  cx?: string | number;
+  cy?: string | number;
+  midAngle?: number;
+  outerRadius?: number;
+  [key: string]: unknown;
+}
+
 interface IncomePieChartProps {
   data?: IncomeData[];
   result?: string;
@@ -60,12 +70,14 @@ const IncomePieChart = ({ data, result, isSummarizing }: IncomePieChartProps) =>
               cx="50%"
               cy="50%"
               labelLine={false}
-              label={((props: unknown) => {
-                const { name, percent, cx, cy, midAngle, outerRadius } = (props as any) || {};
+              // @ts-ignore - Type compatibility issue with Recharts ImplicitLabelListType
+              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+              label={((props: LabelProps) => {
+                const { name, percent, cx, cy, midAngle, outerRadius } = props || {};
                 const RADIAN = Math.PI / 180;
                 const safeOuter = typeof outerRadius === 'number' ? outerRadius : 0;
-                const safeCx = typeof cx === 'number' ? cx : 0;
-                const safeCy = typeof cy === 'number' ? cy : 0;
+                const safeCx = typeof cx === 'number' ? cx : typeof cx === 'string' ? parseFloat(cx) : 0;
+                const safeCy = typeof cy === 'number' ? cy : typeof cy === 'string' ? parseFloat(cy) : 0;
                 const safeMid = typeof midAngle === 'number' ? midAngle : 0;
                 const radius = safeOuter + 30; // Increased distance from pie
                 const x = safeCx + radius * Math.cos(-safeMid * RADIAN);
@@ -88,7 +100,7 @@ const IncomePieChart = ({ data, result, isSummarizing }: IncomePieChartProps) =>
                     {`${name ?? ''} ${typeof percent === 'number' ? (percent * 100).toFixed(0) : '0'}%`}
                   </text>
                 );
-              }) as unknown as any}
+              }) as unknown as React.ComponentType<Record<string, unknown>>}
               outerRadius={60}
               fill="#8884d8"
               dataKey="value"
