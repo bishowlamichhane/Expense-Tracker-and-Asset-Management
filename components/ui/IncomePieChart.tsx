@@ -60,8 +60,8 @@ const IncomePieChart = ({ data, result, isSummarizing }: IncomePieChartProps) =>
               cx="50%"
               cy="50%"
               labelLine={false}
-              label={(props: Record<string, unknown>) => {
-                const { name, percent, cx, cy, midAngle, outerRadius } = props || {};
+              label={((props: unknown) => {
+                const { name, percent, cx, cy, midAngle, outerRadius } = (props as any) || {};
                 const RADIAN = Math.PI / 180;
                 const safeOuter = typeof outerRadius === 'number' ? outerRadius : 0;
                 const safeCx = typeof cx === 'number' ? cx : 0;
@@ -88,7 +88,7 @@ const IncomePieChart = ({ data, result, isSummarizing }: IncomePieChartProps) =>
                     {`${name ?? ''} ${typeof percent === 'number' ? (percent * 100).toFixed(0) : '0'}%`}
                   </text>
                 );
-              }}
+              }) as unknown as any}
               outerRadius={60}
               fill="#8884d8"
               dataKey="value"
