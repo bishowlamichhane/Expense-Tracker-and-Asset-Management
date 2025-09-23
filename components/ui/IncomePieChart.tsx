@@ -65,52 +65,52 @@ const IncomePieChart = ({ data, result, isSummarizing }: IncomePieChartProps) =>
       <div className="flex-[0.4] flex items-center justify-center">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
-            <Pie
-              data={chartData}
-              cx="50%"
-              cy="50%"
-              labelLine={false}
-              // @ts-ignore - Type compatibility issue with Recharts ImplicitLabelListType
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              label={((props: LabelProps) => {
-                const { name, percent, cx, cy, midAngle, outerRadius } = props || {};
-                const RADIAN = Math.PI / 180;
-                const safeOuter = typeof outerRadius === 'number' ? outerRadius : 0;
-                const safeCx = typeof cx === 'number' ? cx : typeof cx === 'string' ? parseFloat(cx) : 0;
-                const safeCy = typeof cy === 'number' ? cy : typeof cy === 'string' ? parseFloat(cy) : 0;
-                const safeMid = typeof midAngle === 'number' ? midAngle : 0;
-                const radius = safeOuter + 30; // Increased distance from pie
-                const x = safeCx + radius * Math.cos(-safeMid * RADIAN);
-                const y = safeCy + radius * Math.sin(-safeMid * RADIAN);
-                
-                return (
-                  <text 
-                    x={x} 
-                    y={y} 
-                    fill="white" 
-                    textAnchor={x > safeCx ? 'start' : 'end'} 
-                    dominantBaseline="central"
-                    fontSize="11"
-                    fontWeight="600"
-                    style={{ 
-                      textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
-                      pointerEvents: 'none'
-                    }}
-                  >
-                    {`${name ?? ''} ${typeof percent === 'number' ? (percent * 100).toFixed(0) : '0'}%`}
-                  </text>
-                );
-              }) as unknown as React.ComponentType<Record<string, unknown>>}
-              outerRadius={60}
-              fill="#8884d8"
-              dataKey="value"
-              stroke="#ffffff"
-              strokeWidth={1}
-            >
-              {chartData.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={entry.color} />
-              ))}
-            </Pie>
+          <Pie
+  data={chartData}
+  cx="50%"
+  cy="50%"
+  labelLine={false}
+  // @ts-expect-error - Type compatibility issue with Recharts ImplicitLabelListType
+  label={((props: LabelProps) => {
+    const { name, percent, cx, cy, midAngle, outerRadius } = props || {};
+    const RADIAN = Math.PI / 180;
+    const safeOuter = typeof outerRadius === 'number' ? outerRadius : 0;
+    const safeCx = typeof cx === 'number' ? cx : typeof cx === 'string' ? parseFloat(cx) : 0;
+    const safeCy = typeof cy === 'number' ? cy : typeof cy === 'string' ? parseFloat(cy) : 0;
+    const safeMid = typeof midAngle === 'number' ? midAngle : 0;
+    const radius = safeOuter + 30;
+    const x = safeCx + radius * Math.cos(-safeMid * RADIAN);
+    const y = safeCy + radius * Math.sin(-safeMid * RADIAN);
+
+    return (
+      <text 
+        x={x} 
+        y={y} 
+        fill="white" 
+        textAnchor={x > safeCx ? 'start' : 'end'} 
+        dominantBaseline="central"
+        fontSize="11"
+        fontWeight="600"
+        style={{ 
+          textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
+          pointerEvents: 'none'
+        }}
+      >
+        {`${name ?? ''} ${typeof percent === 'number' ? (percent * 100).toFixed(0) : '0'}%`}
+      </text>
+    );
+  }) as unknown as React.ComponentType<Record<string, unknown>>}
+  outerRadius={60}
+  fill="#8884d8"
+  dataKey="value"
+  stroke="#ffffff"
+  strokeWidth={1}
+>
+  {chartData.map((entry, index) => (
+    <Cell key={`cell-${index}`} fill={entry.color} />
+  ))}
+</Pie>
+
           </PieChart>
         </ResponsiveContainer>
       </div>
