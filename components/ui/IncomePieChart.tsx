@@ -64,24 +64,32 @@ const IncomePieChart = ({ data, result, isSummarizing }: IncomePieChartProps) =>
               cx="50%"
               cy="50%"
               labelLine={false}
-              label={({ name, percent }: any) => (
-                <text 
-                  x={0} 
-                  y={0} 
-                  fill="white" 
-                  textAnchor="middle" 
-                  dominantBaseline="central"
-                  fontSize="10"
-                  fontWeight="500"
-                  style={{ 
-                    textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
-                    pointerEvents: 'none'
-                  }}
-                >
-                  {`${name} ${(percent * 100).toFixed(0)}%`}
-                </text>
-              )}
+              label={({ name, percent, cx, cy, midAngle, innerRadius, outerRadius }: any) => {
+                const RADIAN = Math.PI / 180;
+                const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+                const x = cx + radius * Math.cos(-midAngle * RADIAN);
+                const y = cy + radius * Math.sin(-midAngle * RADIAN);
+
+                return (
+                  <text 
+                    x={x} 
+                    y={y} 
+                    fill="white" 
+                    textAnchor={x > cx ? 'start' : 'end'} 
+                    dominantBaseline="central"
+                    fontSize="10"
+                    fontWeight="500"
+                    style={{ 
+                      textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
+                      pointerEvents: 'none'
+                    }}
+                  >
+                    {`${name} ${(percent * 100).toFixed(0)}%`}
+                  </text>
+                );
+              }}
               outerRadius={80}
+              innerRadius={40}
               fill="#8884d8"
               dataKey="value"
               stroke="#ffffff"
